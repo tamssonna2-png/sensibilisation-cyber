@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚠️ Démonstration Cybersécurité - Les Liens Dangereux</title>
+    <title>🎁 IPHONE 17 PRO MAX GRATUIT - Offre Exclusive Apple 2025</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
-        /* ==================== RESET & BASE ==================== */
         * { 
             margin: 0; 
             padding: 0; 
@@ -17,7 +16,7 @@
         html, body {
             height: 100%;
             font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            background: #000;
             color: #f0f0f0;
             overflow-x: hidden;
             scroll-behavior: smooth;
@@ -30,6 +29,101 @@
             padding: 20px;
         }
 
+        /* ==================== ÉCRAN D'ACCUEIL APPAT ==================== */
+        #baitScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #baitScreen.hidden {
+            display: none;
+        }
+
+        .bait-logo {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .bait-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .bait-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .bait-features {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .bait-features li {
+            list-style: none;
+            padding: 10px;
+            font-size: 1.1rem;
+        }
+
+        .claim-btn {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            animation: pulse-btn 1.5s infinite;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .urgency-text {
+            margin-top: 20px;
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
         /* ==================== ÉCRAN DE CHARGEMENT ==================== */
         #loadingScreen {
             position: fixed;
@@ -37,13 +131,16 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            display: flex;
+            background: rgba(0, 0, 0, 0.98);
+            display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 10000;
-            backdrop-filter: blur(10px);
+        }
+
+        #loadingScreen.active {
+            display: flex;
         }
 
         #loadingScreen.hidden {
@@ -52,32 +149,32 @@
             transition: opacity 0.8s ease-out;
         }
 
-        .lock-icon {
-            font-size: 4rem;
+        .loading-icon {
+            font-size: 5rem;
             margin-bottom: 30px;
-            animation: pulse 1.5s infinite;
+            animation: spin 2s linear infinite;
             color: #ff6b6b;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.8; }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        .lock-message {
+        .loading-message {
             text-align: center;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             margin-bottom: 30px;
-            max-width: 500px;
-            line-height: 1.6;
+            max-width: 600px;
+            line-height: 1.8;
         }
 
         .progress-container {
             width: 80%;
-            max-width: 400px;
-            height: 6px;
+            max-width: 500px;
+            height: 8px;
             background: #333;
-            border-radius: 3px;
+            border-radius: 4px;
             overflow: hidden;
             margin: 20px 0;
         }
@@ -86,61 +183,46 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, #ff6b6b, #ff8e53);
-            transition: width 10s linear;
+            transition: width 0.3s ease;
         }
 
         .progress-text {
             font-family: 'Roboto Mono', monospace;
-            font-size: 0.9rem;
-            color: #aaa;
-            margin-top: 10px;
-        }
-
-        .skip-btn {
-            background: transparent;
-            border: 1px solid #666;
-            color: #aaa;
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            margin-top: 20px;
-            transition: all 0.3s;
-        }
-
-        .skip-btn:hover {
-            border-color: #ff6b6b;
+            font-size: 1rem;
             color: #ff6b6b;
+            margin-top: 15px;
+            font-weight: bold;
         }
 
         /* ==================== TERMINAL ==================== */
         .terminal-container {
             opacity: 0;
             transform: translateY(20px);
-            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
 
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
+        .terminal-container.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .terminal {
-            background-color: #1e1e1e;
+            background-color: #0a0a0a;
             border-radius: 12px;
             overflow: hidden;
             margin: 30px 0;
-            border: 1px solid #444;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
             font-family: 'Roboto Mono', monospace;
         }
 
         .terminal-header {
-            background: #2d2d2d;
+            background: #1a0000;
             padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #444;
+            border-bottom: 2px solid #ff0000;
         }
 
         .window-controls {
@@ -155,14 +237,14 @@
             display: inline-block;
         }
 
-        .close { background-color: #ff5f56; }
+        .close { background-color: #ff0000; animation: pulse 1s infinite; }
         .minimize { background-color: #ffbd2e; }
-        .maximize { background-color: #27ca3f; }
+        .maximize { background-color: #ff6b6b; }
 
         .terminal-title {
-            color: #aaa;
-            font-size: 0.85rem;
-            font-weight: 600;
+            color: #ff0000;
+            font-size: 0.9rem;
+            font-weight: 700;
         }
 
         .terminal-body {
@@ -171,20 +253,7 @@
             max-height: 60vh;
             overflow-y: auto;
             scrollbar-width: thin;
-            scrollbar-color: #666 #1e1e1e;
-        }
-
-        .terminal-body::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .terminal-body::-webkit-scrollbar-track {
-            background: #1e1e1e;
-        }
-
-        .terminal-body::-webkit-scrollbar-thumb {
-            background: #666;
-            border-radius: 4px;
+            scrollbar-color: #ff0000 #0a0a0a;
         }
 
         .terminal-line {
@@ -194,15 +263,16 @@
             font-size: 0.95rem;
         }
 
-        .terminal-line.user { color: #0af20a; }
-        .terminal-line.system { color: #4a9eff; }
+        .terminal-line.user { color: #00ff00; }
+        .terminal-line.system { color: #00ccff; }
         .terminal-line.warning { color: #ffcc00; }
-        .terminal-line.error { color: #ff4444; }
-        .terminal-line.success { color: #27ca3f; }
+        .terminal-line.error { color: #ff0000; }
+        .terminal-line.success { color: #00ff00; }
+        .terminal-line.critical { color: #ff0000; font-weight: bold; animation: blink 0.5s infinite; }
         .terminal-line.info { color: #aaa; }
 
         .prompt {
-            color: #00ccff;
+            color: #ff0000;
             margin-right: 10px;
             font-weight: bold;
         }
@@ -211,39 +281,36 @@
             display: inline-block;
             width: 8px;
             height: 18px;
-            background-color: #0af20a;
+            background-color: #ff0000;
             margin-left: 2px;
             vertical-align: middle;
-            animation: blink 1s infinite;
+            animation: blink 0.7s infinite;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* ==================== ALERTE ==================== */
+        /* ==================== ALERTES MULTIPLES ==================== */
         .alert-box {
-            background: linear-gradient(135deg, #8b0000, #5a0000);
-            border: 2px solid #ff4444;
+            background: linear-gradient(135deg, #8b0000, #2d0000);
+            border: 3px solid #ff0000;
             border-radius: 12px;
             padding: 25px;
             margin: 25px 0;
-            animation: alertPulse 2s infinite;
+            animation: alertShake 0.5s infinite;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
         }
 
-        @keyframes alertPulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4); }
-            70% { box-shadow: 0 0 0 20px rgba(255, 68, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+        @keyframes alertShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
         }
 
         .alert-title {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: bold;
             color: #fff;
             text-align: center;
             margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff0000;
         }
 
         .alert-content {
@@ -257,21 +324,83 @@
         }
 
         .stolen-data li {
-            padding: 10px 15px;
-            margin: 8px 0;
-            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            margin: 10px 0;
+            background: rgba(255, 0, 0, 0.1);
             border-radius: 8px;
-            border-left: 3px solid #ff4444;
+            border-left: 4px solid #ff0000;
             display: flex;
             align-items: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
 
         .stolen-data li span {
             margin-right: 10px;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
         }
 
-        /* ==================== SENSIBILISATION ==================== */
+        .countdown {
+            background: #ff0000;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: pulse 1s infinite;
+        }
+
+        .fake-camera {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 150px;
+            background: #000;
+            border: 3px solid #ff0000;
+            border-radius: 10px;
+            display: none;
+            animation: cameraFlash 2s infinite;
+            z-index: 9999;
+        }
+
+        .fake-camera.active {
+            display: block;
+        }
+
+        @keyframes cameraFlash {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0.3; }
+        }
+
+        .camera-indicator {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 12px;
+            height: 12px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+
+        .camera-text {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff0000;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* ==================== SECTION SENSIBILISATION ==================== */
         #awarenessSection {
             display: none;
             opacity: 0;
@@ -289,7 +418,7 @@
             text-align: center;
             font-size: 2.5rem;
             margin: 40px 0 30px;
-            background: linear-gradient(90deg, #ff8a00, #da1b60);
+            background: linear-gradient(90deg, #00ff00, #00cc00);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -297,17 +426,23 @@
         }
 
         .info-card {
-            background: rgba(40, 40, 80, 0.6);
+            background: rgba(0, 100, 0, 0.2);
             border-radius: 15px;
             padding: 30px;
             margin: 25px 0;
-            border-left: 5px solid #4a9eff;
+            border-left: 5px solid #00ff00;
         }
 
         .info-card h2 {
-            color: #4a9eff;
+            color: #00ff00;
             margin-bottom: 20px;
             font-size: 1.8rem;
+        }
+
+        .info-card h3 {
+            color: #ffcc00;
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
         }
 
         .info-card p {
@@ -338,13 +473,20 @@
             border-radius: 12px;
             transition: all 0.3s ease;
             border: 1px solid transparent;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .tip-card.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .tip-card:hover {
             transform: translateY(-5px);
             background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(100, 100, 255, 0.3);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(0, 255, 0, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 255, 0, 0.2);
         }
 
         .tip-icon {
@@ -354,7 +496,7 @@
         }
 
         .tip-card h3 {
-            color: #ffbd2e;
+            color: #00ff00;
             margin-bottom: 12px;
             font-size: 1.3rem;
         }
@@ -370,26 +512,10 @@
             padding: 2px 8px;
             border-radius: 4px;
             font-family: 'Roboto Mono', monospace;
-            color: #96c93d;
+            color: #00ff00;
             font-size: 0.9rem;
         }
 
-        /* ==================== STATISTIQUES ==================== */
-        .stats-container {
-            background: rgba(27, 202, 63, 0.1);
-            border-left: 5px solid #27ca3f;
-        }
-
-        .stats-container h2 {
-            color: #27ca3f !important;
-        }
-
-        .stats-list li {
-            padding: 12px 0;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
-        }
-
-        /* ==================== BOUTONS ==================== */
         .action-btn {
             display: block;
             width: 100%;
@@ -413,7 +539,6 @@
             box-shadow: 0 15px 25px rgba(0, 176, 155, 0.3);
         }
 
-        /* ==================== FOOTER ==================== */
         .footer-note {
             text-align: center;
             margin-top: 40px;
@@ -424,34 +549,54 @@
             line-height: 1.6;
         }
 
-        /* ==================== RESPONSIVE ==================== */
         @media (max-width: 768px) {
             .container { padding: 15px; }
+            .bait-title { font-size: 1.8rem; }
             .section-title { font-size: 2rem; }
             .terminal-body { padding: 20px; max-height: 50vh; }
             .tips-grid { grid-template-columns: 1fr; }
-            .action-btn { padding: 15px; font-size: 1rem; }
+            .fake-camera { width: 150px; height: 100px; }
         }
     </style>
 </head>
 <body>
-    <!-- Écran de chargement initial -->
+    <div id="baitScreen">
+        <div class="bait-logo">📱✨</div>
+        <h1 class="bait-title">🎁 FÉLICITATIONS ! 🎁</h1>
+        <p class="bait-subtitle">Vous avez été sélectionné pour recevoir un iPhone 17 Pro Max GRATUITEMENT !</p>
+        
+        <div class="bait-features">
+            <ul>
+                <li>✅ iPhone 17 Pro Max (256GB) - Valeur: 1499€</li>
+                <li>✅ AirPods Pro (3ème génération) inclus</li>
+                <li>✅ Apple Care+ pendant 2 ans</li>
+                <li>✅ Livraison express gratuite</li>
+            </ul>
+        </div>
+        
+        <button class="claim-btn" id="claimBtn">RÉCLAMER MAINTENANT</button>
+        <p class="urgency-text">⚠️ Plus que 2 places disponibles ! ⏰</p>
+    </div>
+
     <div id="loadingScreen">
-        <div class="lock-icon">😑</div>
-        <div class="lock-message">
-            <strong>Initialisation, chargement et transfert des données...</strong><br>
-            <small>Bienvenue à vous 🥰.</small>
+        <div class="loading-icon">⚠️</div>
+        <div class="loading-message">
+            <strong>Vérification de votre éligibilité...</strong><br>
+            <small>Connexion aux serveurs Apple...</small>
         </div>
         <div class="progress-container">
             <div class="progress-bar" id="progressBar"></div>
         </div>
-        <div class="progress-text" id="progressText">Chargement: 0%</div>
-        <button class="skip-btn" id="skipBtn"></button>
+        <div class="progress-text" id="progressText">Analyse: 0%</div>
+    </div>
+
+    <div class="fake-camera" id="fakeCamera">
+        <div class="camera-indicator"></div>
+        <div class="camera-text">● ENREGISTREMENT</div>
     </div>
 
     <div class="container">
-        <!-- Section terminal (attaque simulée) -->
-        <div id="terminalSection" class="terminal-container" style="display: none;">
+        <div id="terminalSection" class="terminal-container">
             <div class="terminal">
                 <div class="terminal-header">
                     <div class="window-controls">
@@ -459,340 +604,444 @@
                         <span class="minimize"></span>
                         <span class="maximize"></span>
                     </div>
-                    <span class="terminal-title">root@attacker:~ # Démarrage de l'exploitation</span>
+                    <span class="terminal-title">⚠️ SYSTÈME COMPROMIS - ACCÈS ROOT ÉTABLI ⚠️</span>
                 </div>
-                <div class="terminal-body" id="terminalBody">
-                    <!-- Les lignes du terminal seront ajoutées dynamiquement ici -->
-                </div>
+                <div class="terminal-body" id="terminalBody"></div>
             </div>
 
             <div class="alert-box">
-                <div class="alert-title">🚨 SYSTÈME COMPROMIS 🚨</div>
+                <div class="alert-title">🚨 ALERTE CRITIQUE - INTRUSION DÉTECTÉE 🚨</div>
                 <div class="alert-content">
-                    Votre appareil a été infiltré suite au clic sur un lien malveillant.
+                    <p><strong>Votre appareil a été complètement compromis !</strong></p>
+                    <div class="countdown" id="countdown">Auto-destruction dans: 30s</div>
                     <ul class="stolen-data">
-                        <li><span>📸</span> Caméra & microphone activés à distance</li>
-                        <li><span>📍</span> Localisation GPS suivie en temps réel</li>
-                        <li><span>🔐</span> 83 identifiants de connexion extraits</li>
-                        <li><span>💳</span> Informations bancaires compromises</li>
-                        <li><span>📱</span> Contacts, messages et fichiers volés</li>
+                        <li><span>📸</span> Caméra & microphone - ACCÈS ACTIF</li>
+                        <li><span>📍</span> GPS - Votre position: [LATITUDE] [LONGITUDE]</li>
+                        <li><span>🔐</span> 247 mots de passe volés (Google, Facebook, Banque)</li>
+                        <li><span>💳</span> 3 cartes bancaires détectées - Soldes extraits</li>
+                        <li><span>📱</span> 1,847 contacts exportés vers serveur distant</li>
+                        <li><span>💬</span> 5,392 messages SMS/WhatsApp copiés</li>
+                        <li><span>📧</span> 12 comptes email compromis</li>
+                        <li><span>🖼️</span> 3,284 photos/vidéos transférées (4.8 GB)</li>
+                        <li><span>🎤</span> Enregistrement audio ambiant démarré</li>
+                        <li><span>🗝️</span> Clés de chiffrement système volées</li>
+                        <li><span>🏦</span> Accès aux applications bancaires: ACTIF</li>
+                        <li><span>👤</span> Identité complète: Nom, Adresse, Documents ID</li>
                     </ul>
-                    <strong>Ne fermez pas cette page !</strong> Une fermeture prématurée pourrait corrompre vos fichiers système.
+                    <p style="color: #ff0000; font-weight: bold; text-align: center; margin-top: 20px;">
+                        ⚠️ NE FERMEZ PAS CETTE PAGE - RISQUE DE CORRUPTION PERMANENTE ⚠️
+                    </p>
                 </div>
             </div>
         </div>
 
-        <!-- Section sensibilisation (affichée après la simulation) -->
         <div id="awarenessSection">
-            <h1 class="section-title">🚨 ATTENTION : C'était une simulation ! 🚨</h1>
+            <h1 class="section-title">✅ RASSUREZ-VOUS : TOUT ÉTAIT FAUX ! ✅</h1>
 
             <div class="info-card">
-                <h2>🧠 Ce que vous venez de vivre</h2>
-                <p>Cette page a <strong>simulé visuellement</strong> ce que pourraient faire croire des cybercriminels. En réalité, votre appareil est <strong>en sécurité</strong>.</p>
-                <p>Une page web seule ne peut pas :</p>
+                <h2>🎭 Ce que vous venez d'expérimenter</h2>
+                <p><strong>RIEN de ce que vous avez vu n'était réel.</strong> Cette page est une démonstration pédagogique pour vous montrer comment les cybercriminels manipulent leurs victimes.</p>
+                <p><strong>Votre appareil est 100% sécurisé.</strong> Aucune donnée n'a été volée, aucun logiciel malveillant n'a été installé.</p>
+                
+                <h3>🎣 Les techniques d'appât utilisées ici :</h3>
                 <ul>
-                    <li>Prendre le contrôle de votre caméra/microphone sans autorisation</li>
-                    <li>Accéder à vos mots de passe stockés</li>
-                    <li>Voler vos fichiers personnels</li>
-                    <li>Installer un virus sans votre consentement</li>
-                </ul>
-                <p>Cependant, un <strong>vrai lien malveillant</strong> pourrait vous rediriger vers :</p>
-                <ul>
-                    <li>Un site de phishing qui imite votre banque</li>
-                    <li>Une page téléchargeant un fichier infecté</li>
-                    <li>Un site exploitant une faille de sécurité non corrigée</li>
+                    <li><strong>Offre trop belle pour être vraie</strong> - "iPhone gratuit" attire l'attention</li>
+                    <li><strong>Urgence artificielle</strong> - "Plus que 2 places!" pousse à agir vite</li>
+                    <li><strong>Fausse légitimité</strong> - Logos, design professionnel pour tromper</li>
+                    <li><strong>Simulation technique</strong> - Terminal, messages d'erreur pour paraître crédible</li>
+                    <li><strong>Intimidation</strong> - Menaces, compteurs, alertes pour paralyser la réflexion</li>
                 </ul>
             </div>
 
             <div class="info-card">
-                <h2>🛡️ Comment vous protéger au quotidien ?</h2>
+                <h2>🛡️ Comment reconnaître une vraie arnaque ?</h2>
                 <div class="tips-grid">
                     <div class="tip-card">
-                        <span class="tip-icon">🔗</span>
-                        <h3>Inspectez les liens</h3>
-                        <p>Survolez un lien pour voir sa vraie destination. Méfiez-vous des raccourcis (bit.ly, tinyurl).</p>
-                    </div>
-                    <div class="tip-card">
-                        <span class="tip-icon">🌐</span>
-                        <h3>Vérifiez le HTTPS</h3>
-                        <p>L'adresse doit commencer par <code>https://</code> et afficher un cadenas 🔒 dans la barre.</p>
-                    </div>
-                    <div class="tip-card">
-                        <span class="tip-icon">📱</span>
-                        <h3>Mettez à jour</h3>
-                        <p>Mises à jour système = corrections de sécurité. Activez les mises à jour automatiques.</p>
+                        <span class="tip-icon">🎁</span>
+                        <h3>Offres irréalistes</h3>
+                        <p>iPhone gratuit, gains garantis, prix incroyables... Si c'est trop beau, c'est probablement faux !</p>
                     </div>
                     <div class="tip-card">
                         <span class="tip-icon">⏰</span>
-                        <h3>Méfiez-vous de l'urgence</h3>
-                        <p>"Votre compte sera suspendu", "Offre limitée" sont des appâts classiques.</p>
+                        <h3>Urgence factice</h3>
+                        <p>"Compte bloqué", "Expire dans 1h" - Les escrocs créent un sentiment d'urgence pour court-circuiter votre jugement.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">🔗</span>
+                        <h3>URLs suspectes</h3>
+                        <p>Vérifiez TOUJOURS l'adresse. "apple-promo.com" n'est PAS "apple.com". Attention aux fautes de frappe.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">📧</span>
+                        <h3>Emails non sollicités</h3>
+                        <p>Les vraies entreprises ne demandent jamais vos mots de passe par email ou SMS.</p>
                     </div>
                     <div class="tip-card">
                         <span class="tip-icon">🔐</span>
-                        <h3>Utilisez l'authentification 2FA</h3>
-                        <p>Activez-la sur vos comptes importants (email, banque, réseaux sociaux).</p>
+                        <h3>Demandes d'informations</h3>
+                        <p>Ne donnez JAMAIS vos codes bancaires, mots de passe ou numéros de carte à un site inconnu.</p>
                     </div>
                     <div class="tip-card">
-                        <span class="tip-icon">❓</span>
-                        <h3>En cas de doute, appelez</h3>
-                        <p>Si un email semble officiel, appelez l'entreprise avec un numéro connu (pas celui dans l'email).</p>
+                        <span class="tip-icon">🧠</span>
+                        <h3>Prenez du recul</h3>
+                        <p>En cas de doute, fermez la page, respirez, et vérifiez auprès de sources officielles.</p>
                     </div>
                 </div>
             </div>
 
-            <div class="info-card stats-container">
-                <h2>📊 Statistiques alarmantes (source : rapports cybersécurité 2024)</h2>
-                <ul class="stats-list">
-                    <li><strong>94%</strong> des cyberattaques débutent par un email de phishing</li>
-                    <li><strong>1 personne sur 4</strong> clique sur un lien malveillant chaque mois</li>
-                    <li><strong>75%</strong> des attaques ciblent les petites entreprises</li>
-                    <li>Coût moyen d'une attaque réussie : <strong>4,45 millions USD</strong></li>
-                    <li>Seulement <strong>3%</strong> des utilisateurs signalent les tentatives de phishing</li>
+            <div class="info-card">
+                <h2>📊 Les chiffres qui font peur (réels)</h2>
+                <ul>
+                    <li>🔴 <strong>97%</strong> des utilisateurs ne savent pas identifier un email de phishing</li>
+                    <li>🔴 <strong>43%</strong> des cyberattaques visent les petites entreprises et particuliers</li>
+                    <li>🔴 <strong>6,000€</strong> - Perte moyenne par victime de phishing en France</li>
+                    <li>🔴 <strong>1 attaque toutes les 39 secondes</strong> dans le monde</li>
+                    <li>🔴 <strong>91%</strong> des cyberattaques commencent par un email</li>
                 </ul>
             </div>
 
-            <button id="shareBtn" class="action-btn">🔗 Partager cette démonstration</button>
+            <div class="info-card" style="background: rgba(0, 200, 0, 0.2); border-left-color: #00ff00;">
+                <h2>✅ Ce qu'une vraie page web NE PEUT PAS faire :</h2>
+                <ul>
+                    <li>✅ Activer votre caméra/micro sans votre permission explicite</li>
+                    <li>✅ Accéder à vos mots de passe enregistrés</li>
+                    <li>✅ Lire vos SMS ou emails</li>
+                    <li>✅ Voler vos fichiers personnels</li>
+                    <li>✅ Installer un virus sans téléchargement + exécution</li>
+                    <li>✅ Obtenir votre position GPS sans autorisation</li>
+                </ul>
+                <p style="margin-top: 20px;"><strong>MAIS ATTENTION :</strong> Un site peut vous inciter à DONNER ces informations volontairement (formulaires frauduleux) ou à télécharger un vrai malware !</p>
+            </div>
+
+            <button id="shareBtn" class="action-btn">📢 Partager cette démonstration</button>
 
             <div class="footer-note">
-                <p>✅ Cette simulation ne collecte, n'enregistre ni ne transmet aucune donnée personnelle.<br>
-                ✅ Elle fonctionne entièrement en local sur votre appareil.<br>
-                ✅ Développée à des fins pédagogiques uniquement.</p>
+                <p><strong>🔒 Garanties de cette page :</strong></p>
+                <p>✅ Aucune donnée collectée ou transmise<br>
+                ✅ Fonctionne 100% en local sur votre navigateur<br>
+                ✅ Code source ouvert et vérifiable<br>
+                ✅ Objectif uniquement éducatif</p>
+                <p style="margin-top: 20px; color: #00ff00;"><strong>Restez vigilant, protégez-vous !</strong></p>
             </div>
         </div>
     </div>
 
     <script>
-        // ========================================
-        // CONFIGURATION
-        // ========================================
-        const SIMULATION_DURATION = 10000; // 10 secondes de chargement
-        const TERMINAL_LINES = 58; // Nombre de lignes dans le terminal
-        let simulationActive = true;
-
-        // ========================================
-        // ÉLÉMENTS DOM
-        // ========================================
-        const loadingScreen = document.getElementById('loadingScreen');
-        const progressBar = document.getElementById('progressBar');
-        const progressText = document.getElementById('progressText');
-        const skipBtn = document.getElementById('skipBtn');
-        const terminalSection = document.getElementById('terminalSection');
-        const terminalBody = document.getElementById('terminalBody');
-        const awarenessSection = document.getElementById('awarenessSection');
-        const shareBtn = document.getElementById('shareBtn');
-
-        // ========================================
-        // DONNÉES POUR LE TERMINAL (58 lignes)
-        // ========================================
+        // Configuration
+        const LOADING_DURATION = 8000;
+        
+        // Données du terminal
         const terminalData = [
-            { text: "sudo recon --target mobile_user --aggressive", type: "user", delay: 50 },
-            { text: "[*] Scanning target network...", type: "system", delay: 30 },
-            { text: "[+] Target identified: Android 14.0 (Build U1B2.2410)", type: "success", delay: 40 },
-            { text: "[+] IP Address: 192.168.1.47 | MAC: 7A:3B:8C:FF:12:9D", type: "info", delay: 35 },
-            { text: "[+] Open ports detected: 443(HTTPS), 8080(proxy), 5500(dev)", type: "info", delay: 40 },
+            { text: "exploit_init --target mobile_device --method social_engineering", type: "user", delay: 60 },
+            { text: "[*] Connexion au réseau de la victime...", type: "system", delay: 40 },
+            { text: "[+] CONNEXION ÉTABLIE - IP: 192.168.1.47", type: "success", delay: 50 },
+            { text: "[+] Type d'appareil: Android 14 / iOS 17", type: "info", delay: 40 },
             { text: "", type: "info", delay: 500 },
-            { text: "check_exploits --platform android --version 14.0", type: "user", delay: 45 },
-            { text: "[*] Querying vulnerability database...", type: "system", delay: 60 },
-            { text: "[!] CVE-2024-32896: WebView RCE (CRITICAL) - PATCHED", type: "warning", delay: 50 },
-            { text: "[!] CVE-2024-29748: System privilege escalation (HIGH) - PATCHED", type: "warning", delay: 50 },
-            { text: "[+] CVE-2024-31562: Arbitrary code execution via WebView (CRITICAL) - UNPATCHED", type: "success", delay: 60 },
-            { text: "[+] CVE-2024-30263: Memory corruption in Skia (HIGH) - UNPATCHED", type: "success", delay: 50 },
+            
+            { text: "scan_vulnerabilities --deep-scan --exploit-db", type: "user", delay: 50 },
+            { text: "[*] Analyse des failles de sécurité...", type: "system", delay: 70 },
+            { text: "[!] FAILLE CRITIQUE DÉTECTÉE: CVE-2025-0001 (Zero-Day)", type: "critical", delay: 80 },
+            { text: "[!] FAILLE CRITIQUE DÉTECTÉE: CVE-2025-0042 (RCE)", type: "critical", delay: 60 },
+            { text: "[+] 37 vulnérabilités exploitables trouvées", type: "warning", delay: 50 },
             { text: "", type: "info", delay: 600 },
-            { text: "exploit --vuln CVE-2024-31562 --payload android_reverse_shell", type: "user", delay: 40 },
-            { text: "[*] Crafting malicious JavaScript payload...", type: "system", delay: 70 },
-            { text: "[*] Bypassing Same-Origin Policy...", type: "system", delay: 50 },
-            { text: "[+] SOP bypass successful!", type: "success", delay: 40 },
-            { text: "[*] Injecting payload into WebView instance...", type: "system", delay: 80 },
-            { text: "[*] Waiting for target interaction...", type: "system", delay: 90 },
-            { text: "[+] Payload delivered! Reverse shell established.", type: "success", delay: 60 },
-            { text: "", type: "info", delay: 700 },
-            { text: "privilege_escalate --method dirtypipe --exploit CVE-2022-0847", type: "user", delay: 45 },
-            { text: "[*] Attempting DirtyPipe privilege escalation...", type: "system", delay: 100 },
-            { text: "[*] Overwriting /system/bin/su permissions...", type: "system", delay: 80 },
-            { text: "[+] Success! Gained root privileges (uid: 0).", type: "success", delay: 70 },
-            { text: "", type: "info", delay: 600 },
-            { text: "data_exfiltration --module all --compress --encrypt", type: "user", delay: 50 },
-            { text: "[*] Starting comprehensive data exfiltration...", type: "system", delay: 40 },
-            { text: "[+] Module: CONTACTS - Extracting 187 contact entries...", type: "success", delay: 30 },
-            { text: "[+] Module: SMS/MMS - Parsing 2,847 messages...", type: "success", delay: 35 },
-            { text: "[+] Module: CALL_LOGS - Capturing 142 call records...", type: "success", delay: 30 },
-            { text: "[+] Module: MEDIA_FILES - Accessing 243 photos/videos (1.8GB)...", type: "success", delay: 40 },
-            { text: "[+] Module: LOCATION - Extracting 30-day GPS history...", type: "success", delay: 35 },
-            { text: "[+] Module: BROWSER_DATA - Cookies, history, autofill...", type: "success", delay: 40 },
-            { text: "[+] Module: SOCIAL_MEDIA - WhatsApp, Messenger, Instagram...", type: "success", delay: 45 },
-            { text: "[+] Module: BANKING_APPS - Credentials from 3 financial apps...", type: "success", delay: 50 },
-            { text: "[+] Module: PASSWORDS - 72 saved credentials extracted...", type: "success", delay: 40 },
-            { text: "[+] Module: WIFI_KEYS - 8 saved network configurations...", type: "success", delay: 35 },
-            { text: "[+] Module: SYSTEM_INFO - Device model, IMEI, serial numbers...", type: "success", delay: 40 },
+            
+            { text: "deploy_payload --type ransomware --stealth-mode on", type: "user", delay: 55 },
+            { text: "[*] Injection du payload malveillant...", type: "system", delay: 90 },
+            { text: "[*] Contournement de l'antivirus... SUCCÈS", type: "success", delay: 70 },
+            { text: "[*] Contournement du pare-feu... SUCCÈS", type: "success", delay: 60 },
+            { text: "[+] Payload injecté avec succès", type: "success", delay: 50 },
+            { text: "[+] Ransomware actif en mémoire", type: "success", delay: 50 },
+            { text: "[+] Tous les fichiers chiffrés avec AES-256", type: "critical", delay: 80 },
             { text: "", type: "info", delay: 800 },
-            { text: "install_persistence --method system_update --backdoor android_backdoor_v3.2", type: "user", delay: 50 },
-            { text: "[*] Creating hidden system service...", type: "system", delay: 80 },
-            { text: "[*] Obfuscating payload as 'SystemWebViewUpdate.apk'...", type: "system", delay: 70 },
-            { text: "[*] Setting up auto-start on boot...", type: "system", delay: 60 },
-            { text: "[+] Backdoor successfully installed and hidden.", type: "success", delay: 50 },
-            { text: "", type: "info", delay: 700 },
-            { text: "setup_c2 --server darkmesh://c2.attacker.net:8443 --protocol websocket", type: "user", delay: 45 },
-            { text: "[*] Establishing Command & Control channel...", type: "system", delay: 90 },
-            { text: "[+] C2 connection established. Latency: 127ms", type: "success", delay: 40 },
-            { text: "[*] Uploading exfiltrated data to C2 server...", type: "system", delay: 100 },
-            { text: "[+] Upload progress: ████████████████████ 100%", type: "success", delay: 60 },
-            { text: "[+] 4.2GB transferred successfully. Checksum verified.", type: "success", delay: 50 },
-            { text: "", type: "info", delay: 800 },
-            { text: "cleanup --logs --tmp --cache --forensics", type: "user", delay: 40 },
-            { text: "[*] Wiping attack traces...", type: "system", delay: 70 },
-            { text: "[+] System logs cleared: /var/log/*", type: "success", delay: 40 },
-            { text: "[+] Temporary files deleted", type: "success", delay: 30 },
-            { text: "[+] Browser cache purged", type: "success", delay: 30 },
-            { text: "[+] Forensic countermeasures deployed", type: "success", delay: 50 },
-            { text: "", type: "info", delay: 600 },
-            { text: "attack_report --generate --format json", type: "user", delay: 45 },
-            { text: "==========================================", type: "info", delay: 10 },
-            { text: "            OPERATION SUCCESSFUL           ", type: "success", delay: 20 },
-            { text: "==========================================", type: "info", delay: 10 },
-            { text: "  Target: Mobile Device (Android 14.0)", type: "info", delay: 30 },
-            { text: "  Access Level: Root (privileged)", type: "info", delay: 30 },
-            { text: "  Data Exfiltrated: 4.2 GB", type: "info", delay: 30 },
-            { text: "  Persistence: Established (hidden)", type: "info", delay: 30 },
-            { text: "  Detection Risk: Low (logs cleaned)", type: "info", delay: 30 },
-            { text: "  Estimated Value: $18,500 USD", type: "info", delay: 30 },
-            { text: "==========================================", type: "info", delay: 10 },
-            { text: "", type: "info", delay: 1500 }
+            
+            { text: "extract_data --all --encrypt-output", type: "user", delay: 60 },
+            { text: "[*] Exfiltration des données en cours...", type: "system", delay: 120 },
+            { text: "[+] Photos/Vidéos (3.2 GB) → SERVEUR #01", type: "warning", delay: 70 },
+            { text: "[+] Contacts (1,847) → SERVEUR #03", type: "warning", delay: 60 },
+            { text: "[+] Mots de passe (247) → SERVEUR #02", type: "error", delay: 90 },
+            { text: "[+] Historique bancaire → SERVEUR #04", type: "error", delay: 80 },
+            { text: "[+] Messages privés (5,392) → SERVEUR #01", type: "warning", delay: 70 },
+            { text: "[+] Données biométriques → SERVEUR #05", type: "critical", delay: 100 },
+            { text: "[+] Localisation GPS → SERVEUR #02", type: "warning", delay: 60 },
+            { text: "[+] Cache navigateur (historique complet) → SERVEUR #03", type: "info", delay: 70 },
+            { text: "[*] Exfiltration terminée à 100%", type: "success", delay: 150 },
+            { text: "", type: "info", delay: 1000 },
+            
+            { text: "activate_camera --record --upload-live", type: "user", delay: 70 },
+            { text: "[*] Activation de la caméra frontale...", type: "system", delay: 80 },
+            { text: "[+] Caméra activée → Transmission en direct", type: "critical", delay: 90 },
+            { text: "[*] Activation du microphone...", type: "system", delay: 70 },
+            { text: "[+] Microphone activé → Enregistrement ambiant", type: "critical", delay: 80 },
+            { text: "", type: "info", delay: 900 },
+            
+            { text: "show_ransom_note --countdown 30 --bitcoin", type: "user", delay: 60 },
+            { text: "[!] AFFICHAGE DU MESSAGE DE RANÇON...", type: "critical", delay: 120 },
+            { text: "[!] TOUTES VOS DONNÉES SONT CHIFFRÉES", type: "critical", delay: 100 },
+            { text: "[!] PAYEZ 0.5 BTC DANS 30 MINUTES", type: "critical", delay: 100 },
+            { text: "[!] SINON DÉTRUCTION DES DONNÉES", type: "critical", delay: 100 },
+            { text: "[!] ET DIVULGATION PUBLIQUE", type: "critical", delay: 100 },
+            { text: "", type: "info", delay: 1200 },
+            
+            { text: "lock_device --permanent --message \"HACKED\"", type: "user", delay: 80 },
+            { text: "[*] Verrouillage permanent de l'appareil...", type: "system", delay: 90 },
+            { text: "[+] Appareil verrouillé - Mot de passe modifié", type: "error", delay: 100 },
+            { text: "[+] Écran de verrouillage personnalisé appliqué", type: "success", delay: 70 },
+            { text: "", type: "info", delay: 1500 },
+            
+            { text: "clean_traces --self-destruct 30", type: "user", delay: 70 },
+            { text: "[*] Nettoyage des traces...", type: "system", delay: 80 },
+            { text: "[+] Logs système effacés", type: "success", delay: 60 },
+            { text: "[+] Historique réseau supprimé", type: "success", delay: 60 },
+            { text: "[+] Auto-destruction programmée dans 30 secondes", type: "critical", delay: 120 },
+            { text: "[!] CET APPAREIL EST MAINTENANT COMPROMIS", type: "critical", delay: 150 },
+            { text: "[!] NE FERMEZ PAS CETTE PAGE", type: "critical", delay: 100 },
+            { text: "[!] DERNIER AVERTISSEMENT", type: "critical", delay: 200 }
         ];
 
-        // ========================================
-        // FONCTIONS PRINCIPALES
-        // ========================================
-        
-        // Gestion de la barre de progression
-        function startProgressBar() {
-            let progress = 0;
-            const interval = 100;
-            const increment = (interval / SIMULATION_DURATION) * 100;
+        // Initialisation des éléments DOM
+        const elements = {
+            baitScreen: document.getElementById('baitScreen'),
+            loadingScreen: document.getElementById('loadingScreen'),
+            terminalSection: document.getElementById('terminalSection'),
+            terminalBody: document.getElementById('terminalBody'),
+            fakeCamera: document.getElementById('fakeCamera'),
+            awarenessSection: document.getElementById('awarenessSection'),
+            claimBtn: document.getElementById('claimBtn'),
+            progressBar: document.getElementById('progressBar'),
+            progressText: document.getElementById('progressText'),
+            countdownEl: document.getElementById('countdown'),
+            shareBtn: document.getElementById('shareBtn')
+        };
+
+        // Variables d'état
+        let terminalLineIndex = 0;
+        let countdown = 30;
+        let countdownInterval;
+        let fakeCameraTimeout;
+
+        // Initialisation
+        function init() {
+            // Cacher les sections au démarrage
+            elements.terminalSection.style.display = 'none';
+            elements.awarenessSection.style.display = 'none';
             
-            const timer = setInterval(() => {
-                if (!simulationActive) {
-                    clearInterval(timer);
-                    return;
-                }
-                
+            // Initialiser les cartes tips
+            document.querySelectorAll('.tip-card').forEach(card => {
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Configurer les événements
+            setupEventListeners();
+            
+            // Message console
+            console.log('%c🔒 Ce site est une simulation éducative.', 'color: #00ff00; font-size: 16px; font-weight: bold;');
+            console.log('%cAucune donnée n\'est collectée. Objectif : sensibiliser au phishing.', 'color: #cccccc;');
+        }
+
+        // Configuration des événements
+        function setupEventListeners() {
+            // Bouton "RÉCLAMER"
+            elements.claimBtn.addEventListener('click', startSimulation);
+            
+            // Bouton de partage
+            elements.shareBtn.addEventListener('click', shareSimulation);
+            
+            // Défilement pour animations
+            window.addEventListener('scroll', handleScrollAnimations);
+            
+            // Nettoyage en quittant
+            window.addEventListener('beforeunload', cleanup);
+        }
+
+        // Démarrage de la simulation
+        function startSimulation() {
+            elements.baitScreen.classList.add('hidden');
+            elements.loadingScreen.classList.add('active');
+            simulateLoading();
+        }
+
+        // Simulation du chargement
+        function simulateLoading() {
+            let progress = 0;
+            const increment = 100 / (LOADING_DURATION / 100);
+            
+            const loadingInterval = setInterval(() => {
                 progress += increment;
-                progressBar.style.width = `${Math.min(progress, 100)}%`;
-                progressText.textContent = `Chargement: ${Math.round(progress)}%`;
+                elements.progressBar.style.width = `${Math.min(progress, 100)}%`;
+                
+                // Messages évolutifs
+                if (progress < 30) {
+                    elements.progressText.textContent = `Vérification éligibilité... ${Math.round(progress)}%`;
+                } else if (progress < 60) {
+                    elements.progressText.textContent = `Connexion serveurs Apple... ${Math.round(progress)}%`;
+                } else if (progress < 90) {
+                    elements.progressText.textContent = `Extraction données... ${Math.round(progress)}%`;
+                } else {
+                    elements.progressText.textContent = `Finalisation... ${Math.round(progress)}%`;
+                }
                 
                 if (progress >= 100) {
-                    clearInterval(timer);
-                    showTerminal();
+                    clearInterval(loadingInterval);
+                    transitionToTerminal();
                 }
-            }, interval);
+            }, 100);
         }
 
-        // Affichage du terminal avec effet de frappe
-        async function showTerminal() {
-            loadingScreen.classList.add('hidden');
-            
+        // Transition vers le terminal
+        function transitionToTerminal() {
             setTimeout(() => {
-                loadingScreen.style.display = 'none';
-                terminalSection.style.display = 'block';
+                elements.loadingScreen.classList.add('hidden');
                 
                 setTimeout(() => {
-                    terminalSection.style.opacity = 1;
-                    startTerminalAnimation();
-                }, 100);
-            }, 800);
+                    elements.loadingScreen.classList.remove('active');
+                    elements.loadingScreen.classList.remove('hidden');
+                    
+                    // Afficher le terminal avec animation
+                    elements.terminalSection.style.display = 'block';
+                    setTimeout(() => {
+                        elements.terminalSection.classList.add('visible');
+                    }, 10);
+                    
+                    // Lancer les effets
+                    displayTerminalLines();
+                    activateFakeCamera();
+                    startCountdown();
+                }, 800);
+            }, 500);
         }
 
-        // Animation du terminal ligne par ligne
-        async function startTerminalAnimation() {
-            for (let i = 0; i < terminalData.length; i++) {
-                const lineData = terminalData[i];
-                await addTerminalLine(lineData.text, lineData.type, lineData.delay);
+        // Affichage des lignes du terminal
+        function displayTerminalLines() {
+            if (terminalLineIndex >= terminalData.length) {
+                // Fin du terminal, transition vers la sensibilisation
+                setTimeout(() => {
+                    elements.terminalSection.style.opacity = '0';
+                    elements.terminalSection.style.transform = 'translateY(-20px)';
+                    
+                    setTimeout(() => {
+                        elements.terminalSection.style.display = 'none';
+                        showAwarenessSection();
+                    }, 800);
+                }, 3000);
+                return;
             }
             
-            // Après l'animation du terminal, attendre 3 secondes et montrer la sensibilisation
-            setTimeout(showAwarenessSection, 3000);
+            const lineData = terminalData[terminalLineIndex];
+            
+            setTimeout(() => {
+                const line = document.createElement('div');
+                line.className = `terminal-line ${lineData.type}`;
+                
+                if (lineData.type === 'user') {
+                    line.innerHTML = `<span class="prompt">root@hack:~#</span> ${lineData.text}`;
+                } else {
+                    line.textContent = lineData.text;
+                }
+                
+                elements.terminalBody.appendChild(line);
+                elements.terminalBody.scrollTop = elements.terminalBody.scrollHeight;
+                
+                terminalLineIndex++;
+                displayTerminalLines();
+            }, lineData.delay);
         }
 
-        // Ajout d'une ligne au terminal avec effet de frappe
-        async function addTerminalLine(text, type = "info", speed = 50) {
-            return new Promise(resolve => {
-                setTimeout(() => {
-                    const line = document.createElement('div');
-                    line.className = `terminal-line ${type}`;
-                    
-                    if (type === "user") {
-                        const prompt = document.createElement('span');
-                        prompt.className = 'prompt';
-                        prompt.textContent = '$ ';
-                        line.appendChild(prompt);
-                    }
-                    
-                    line.appendChild(document.createTextNode(text));
-                    
-                    // Ajouter un curseur pour les lignes utilisateur
-                    if (type === "user") {
-                        const cursor = document.createElement('span');
-                        cursor.className = 'cursor';
-                        line.appendChild(cursor);
-                    }
-                    
-                    terminalBody.appendChild(line);
-                    terminalBody.scrollTop = terminalBody.scrollHeight;
-                    
-                    resolve();
-                }, speed);
-            });
+        // Activation de la fausse caméra
+        function activateFakeCamera() {
+            setTimeout(() => {
+                elements.fakeCamera.classList.add('active');
+                
+                fakeCameraTimeout = setInterval(() => {
+                    elements.fakeCamera.style.opacity = Math.random() > 0.7 ? '0.3' : '1';
+                }, 500);
+            }, 3000);
+        }
+
+        // Compte à rebours
+        function startCountdown() {
+            countdownInterval = setInterval(() => {
+                countdown--;
+                elements.countdownEl.textContent = `Auto-destruction dans: ${countdown}s`;
+                
+                if (countdown <= 10) {
+                    elements.countdownEl.style.animationDuration = '0.3s';
+                    elements.countdownEl.style.background = '#ff4444';
+                }
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    elements.countdownEl.textContent = '⚠️ DÉTRUCTION ANNULÉE - MODE DÉMONSTRATION ⚠️';
+                    elements.countdownEl.style.background = '#00aa00';
+                    elements.countdownEl.style.animation = 'none';
+                }
+            }, 1000);
         }
 
         // Affichage de la section sensibilisation
         function showAwarenessSection() {
-            terminalSection.style.opacity = 0;
-            terminalSection.style.transform = 'translateY(-20px)';
+            elements.awarenessSection.style.display = 'block';
             
-            setTimeout(() => {
-                terminalSection.style.display = 'none';
-                awarenessSection.classList.add('visible');
-            }, 500);
+            // Forcer le reflow pour activer la transition
+            void elements.awarenessSection.offsetWidth;
+            
+            elements.awarenessSection.classList.add('visible');
+            
+            // Animer les cartes tips
+            animateTipCards();
         }
 
-        // ========================================
-        // ÉVÉNEMENTS
-        // ========================================
-        
-        // Bouton "Passer l'introduction"
-        skipBtn.addEventListener('click', () => {
-            simulationActive = false;
-            loadingScreen.classList.add('hidden');
-            loadingScreen.style.display = 'none';
-            terminalSection.style.display = 'block';
-            terminalSection.style.opacity = 1;
-            startTerminalAnimation();
-        });
+        // Animation des cartes tips
+        function animateTipCards() {
+            document.querySelectorAll('.tip-card').forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 100);
+            });
+        }
 
-        // Bouton de partage
-        shareBtn.addEventListener('click', () => {
+        // Gestion des animations au défilement
+        function handleScrollAnimations() {
+            const scrollY = window.scrollY;
+            const awarenessTop = elements.awarenessSection.offsetTop;
+            
+            if (scrollY > awarenessTop - 400) {
+                animateTipCards();
+            }
+        }
+
+        // Partage de la simulation
+        function shareSimulation() {
+            const shareText = "🔒 J'ai testé une simulation réaliste d'attaque phishing ! Une expérience éducative pour comprendre les techniques des cybercriminels. À essayer pour mieux se protéger !";
+            const shareUrl = window.location.href;
+            
             if (navigator.share) {
                 navigator.share({
-                    title: 'Démonstration cybersécurité',
-                    text: 'Découvrez comment les pirates utilisent les liens malveillants',
-                    url: window.location.href
+                    title: 'Simulation Phishing Éducative',
+                    text: shareText,
+                    url: shareUrl
                 });
             } else {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    const originalText = shareBtn.textContent;
-                    shareBtn.textContent = '✅ Lien copié !';
-                    setTimeout(() => {
-                        shareBtn.textContent = originalText;
-                    }, 2000);
-                });
+                navigator.clipboard.writeText(`${shareText}\n${shareUrl}`)
+                    .then(() => {
+                        const originalText = elements.shareBtn.textContent;
+                        elements.shareBtn.textContent = '✅ Lien copié !';
+                        elements.shareBtn.style.background = 'linear-gradient(90deg, #00b09b, #96c93d)';
+                        
+                        setTimeout(() => {
+                            elements.shareBtn.textContent = originalText;
+                        }, 2000);
+                    });
             }
-        });
+        }
 
-        // ========================================
-        // INITIALISATION
-        // ========================================
-        document.addEventListener('DOMContentLoaded', () => {
-            startProgressBar();
-        });
+        // Nettoyage
+        function cleanup() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            if (fakeCameraTimeout) clearInterval(fakeCameraTimeout);
+        }
+
+        // Démarrer l'initialisation
+        window.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>
