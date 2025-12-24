@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Démonstration Cybersécurité - Les Liens Dangereux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================== RESET & BASE ==================== */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #f0f0f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ==================== ÉCRAN DE CHARGEMENT ==================== */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+        }
+
+        #loadingScreen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .lock-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            animation: pulse 1.5s infinite;
+            color: #ff6b6b;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .lock-message {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .progress-container {
+            width: 80%;
+            max-width: 400px;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            transition: width 10s linear;
+        }
+
+        .progress-text {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .skip-btn {
+            background: transparent;
+            border: 1px solid #666;
+            color: #aaa;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .skip-btn:hover {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        /* ==================== TERMINAL ==================== */
+        .terminal-container {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .terminal {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 30px 0;
+            border: 1px solid #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .terminal-header {
+            background: #2d2d2d;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .window-controls span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .close { background-color: #ff5f56; }
+        .minimize { background-color: #ffbd2e; }
+        .maximize { background-color: #27ca3f; }
+
+        .terminal-title {
+            color: #aaa;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .terminal-body {
+            padding: 25px;
+            line-height: 1.7;
+            max-height: 60vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #666 #1e1e1e;
+        }
+
+        .terminal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .terminal-body::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+
+        .terminal-body::-webkit-scrollbar-thumb {
+            background: #666;
+            border-radius: 4px;
+        }
+
+        .terminal-line {
+            margin-bottom: 12px;
+            word-break: break-all;
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+        }
+
+        .terminal-line.user { color: #0af20a; }
+        .terminal-line.system { color: #4a9eff; }
+        .terminal-line.warning { color: #ffcc00; }
+        .terminal-line.error { color: #ff4444; }
+        .terminal-line.success { color: #27ca3f; }
+        .terminal-line.info { color: #aaa; }
+
+        .prompt {
+            color: #00ccff;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            background-color: #0af20a;
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ==================== ALERTE ==================== */
+        .alert-box {
+            background: linear-gradient(135deg, #8b0000, #5a0000);
+            border: 2px solid #ff4444;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            animation: alertPulse 2s infinite;
+        }
+
+        @keyframes alertPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+        }
+
+        .alert-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .alert-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .stolen-data {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .stolen-data li {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid #ff4444;
+            display: flex;
+            align-items: center;
+        }
+
+        .stolen-data li span {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* ==================== SENSIBILISATION ==================== */
+        #awarenessSection {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        #awarenessSection.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 40px 0 30px;
+            background: linear-gradient(90deg, #ff8a00, #da1b60);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .info-card {
+            background: rgba(40, 40, 80, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 5px solid #4a9eff;
+        }
+
+        .info-card h2 {
+            color: #4a9eff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .info-card p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+
+        .info-card li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(100, 100, 255, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            color: #ffbd2e;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .tip-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Roboto Mono', monospace;
+            color: #96c93d;
+            font-size: 0.9rem;
+        }
+
+        /* ==================== STATISTIQUES ==================== */
+        .stats-container {
+            background: rgba(27, 202, 63, 0.1);
+            border-left: 5px solid #27ca3f;
+        }
+
+        .stats-container h2 {
+            color: #27ca3f !important;
+        }
+
+        .stats-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        /* ==================== BOUTONS ==================== */
+        .action-btn {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 18px;
+            background: linear-gradient(90deg, #00b09b, #96c93d);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 25px rgba(0, 176, 155, 0.3);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .section-title { font-size: 2rem; }
+            .terminal-body { padding: 20px; max-height: 50vh; }
+            .tips-grid { grid-template-columns: 1fr; }
+            .action-btn { padding: 15px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Écran de chargement initial -->
+    <div id="loadingScreen">
+        <div class="lock-icon">😑</div>
+        <div class="lock-message">
+            <strong>Initialisation, chargement et transfert des données...</strong><br>
+            <small>Bienvenue à vous 🥰.</small>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Chargement: 0%</div>
+        <button class="skip-btn" id="skipBtn"></button>
+    </div>
+
+    <div class="container">
+        <!-- Section terminal (attaque simulée) -->
+        <div id="terminalSection" class="terminal-container" style="display: none;">
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="window-controls">
+                        <span class="close"></span>
+                        <span class="minimize"></span>
+                        <span class="maximize"></span>
+                    </div>
+                    <span class="terminal-title">root@attacker:~ # Démarrage de l'exploitation</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <!-- Les lignes du terminal seront ajoutées dynamiquement ici -->
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <div class="alert-title">🚨 SYSTÈME COMPROMIS 🚨</div>
+                <div class="alert-content">
+                    Votre appareil a été infiltré suite au clic sur un lien malveillant.
+                    <ul class="stolen-data">
+                        <li><span>📸</span> Caméra & microphone activés à distance</li>
+                        <li><span>📍</span> Localisation GPS suivie en temps réel</li>
+                        <li><span>🔐</span> 83 identifiants de connexion extraits</li>
+                        <li><span>💳</span> Informations bancaires compromises</li>
+                        <li><span>📱</span> Contacts, messages et fichiers volés</li>
+                    </ul>
+                    <strong>Ne fermez pas cette page !</strong> Une fermeture prématurée pourrait corrompre vos fichiers système.
+                </div>
+            </div>
+        </div>
+
+        <!-- Section sensibilisation (affichée après la simulation) -->
+        <div id="awarenessSection">
+            <h1 class="section-title">🚨 ATTENTION : C'était une simulation ! 🚨</h1>
+
+            <div class="info-card">
+                <h2>🧠 Ce que vous venez de vivre</h2>
+                <p>Cette page a <strong>simulé visuellement</strong> ce que pourraient faire croire des cybercriminels. En réalité, votre appareil est <strong>en sécurité</strong>.</p>
+                <p>Une page web seule ne peut pas :</p>
+                <ul>
+                    <li>Prendre le contrôle de votre caméra/microphone sans autorisation</li>
+                    <li>Accéder à vos mots de passe stockés</li>
+                    <li>Voler vos fichiers personnels</li>
+                    <li>Installer un virus sans votre consentement</li>
+                </ul>
+                <p>Cependant, un <strong>vrai lien malveillant</strong> pourrait vous rediriger vers :</p>
+                <ul>
+                    <li>Un site de phishing qui imite votre banque</li>
+                    <li>Une page téléchargeant un fichier infecté</li>
+                    <li>Un site exploitant une faille de sécurité non corrigée</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h2>🛡️ Comment vous protéger au quotidien ?</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <span class="tip-icon">🔗</span>
+                        <h3>Inspectez les liens</h3>
+                        <p>Survolez un lien pour voir sa vraie destination. Méfiez-vous des raccourcis (bit.ly, tinyurl).</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">🌐</span>
+                        <h3>Vérifiez le HTTPS</h3>
+                        <p>L'adresse doit commencer par <code>https://</code> et afficher un cadenas 🔒 dans la barre.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">📱</span>
+                        <h3>Mettez à jour</h3>
+                        <p>Mises à jour système = corrections de sécurité. Activez les mises à jour automatiques.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">⏰</span>
+                        <h3>Méfiez-vous de l'urgence</h3>
+                        <p>"Votre compte sera suspendu", "Offre limitée" sont des appâts classiques.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">🔐</span>
+                        <h3>Utilisez l'authentification 2FA</h3>
+                        <p>Activez-la sur vos comptes importants (email, banque, réseaux sociaux).</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">❓</span>
+                        <h3>En cas de doute, appelez</h3>
+                        <p>Si un email semble officiel, appelez l'entreprise avec un numéro connu (pas celui dans l'email).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card stats-container">
+                <h2>📊 Statistiques alarmantes (source : rapports cybersécurité 2024)</h2>
+                <ul class="stats-list">
+                    <li><strong>94%</strong> des cyberattaques débutent par un email de phishing</li>
+                    <li><strong>1 personne sur 4</strong> clique sur un lien malveillant chaque mois</li>
+                    <li><strong>75%</strong> des attaques ciblent les petites entreprises</li>
+                    <li>Coût moyen d'une attaque réussie : <strong>4,45 millions USD</strong></li>
+                    <li>Seulement <strong>3%</strong> des utilisateurs signalent les tentatives de phishing</li>
+                </ul>
+            </div>
+
+            <button id="shareBtn" class="action-btn">🔗 Partager cette démonstration</button>
+
+            <div class="footer-note">
+                <p>✅ Cette simulation ne collecte, n'enregistre ni ne transmet aucune donnée personnelle.<br>
+                ✅ Elle fonctionne entièrement en local sur votre appareil.<br>
+                ✅ Développée à des fins pédagogiques uniquement.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // CONFIGURATION
+        // ========================================
+        const SIMULATION_DURATION = 10000; // 10 secondes de chargement
+        const TERMINAL_LINES = 58; // Nombre de lignes dans le terminal
+        let simulationActive = true;
+
+        // ========================================
+        // ÉLÉMENTS DOM
+        // ========================================
+        const loadingScreen = document.getElementById('loadingScreen');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const skipBtn = document.getElementById('skipBtn');
+        const terminalSection = document.getElementById('terminalSection');
+        const terminalBody = document.getElementById('terminalBody');
+        const awarenessSection = document.getElementById('awarenessSection');
+        const shareBtn = document.getElementById('shareBtn');
+
+        // ========================================
+        // DONNÉES POUR LE TERMINAL (58 lignes)
+        // ========================================
+        const terminalData = [
+            { text: "sudo recon --target mobile_user --aggressive", type: "user", delay: 50 },
+            { text: "[*] Scanning target network...", type: "system", delay: 30 },
+            { text: "[+] Target identified: Android 14.0 (Build U1B2.2410)", type: "success", delay: 40 },
+            { text: "[+] IP Address: 192.168.1.47 | MAC: 7A:3B:8C:FF:12:9D", type: "info", delay: 35 },
+            { text: "[+] Open ports detected: 443(HTTPS), 8080(proxy), 5500(dev)", type: "info", delay: 40 },
+            { text: "", type: "info", delay: 500 },
+            { text: "check_exploits --platform android --version 14.0", type: "user", delay: 45 },
+            { text: "[*] Querying vulnerability database...", type: "system", delay: 60 },
+            { text: "[!] CVE-2024-32896: WebView RCE (CRITICAL) - PATCHED", type: "warning", delay: 50 },
+            { text: "[!] CVE-2024-29748: System privilege escalation (HIGH) - PATCHED", type: "warning", delay: 50 },
+            { text: "[+] CVE-2024-31562: Arbitrary code execution via WebView (CRITICAL) - UNPATCHED", type: "success", delay: 60 },
+            { text: "[+] CVE-2024-30263: Memory corruption in Skia (HIGH) - UNPATCHED", type: "success", delay: 50 },
+            { text: "", type: "info", delay: 600 },
+            { text: "exploit --vuln CVE-2024-31562 --payload android_reverse_shell", type: "user", delay: 40 },
+            { text: "[*] Crafting malicious JavaScript payload...", type: "system", delay: 70 },
+            { text: "[*] Bypassing Same-Origin Policy...", type: "system", delay: 50 },
+            { text: "[+] SOP bypass successful!", type: "success", delay: 40 },
+            { text: "[*] Injecting payload into WebView instance...", type: "system", delay: 80 },
+            { text: "[*] Waiting for target interaction...", type: "system", delay: 90 },
+            { text: "[+] Payload delivered! Reverse shell established.", type: "success", delay: 60 },
+            { text: "", type: "info", delay: 700 },
+            { text: "privilege_escalate --method dirtypipe --exploit CVE-2022-0847", type: "user", delay: 45 },
+            { text: "[*] Attempting DirtyPipe privilege escalation...", type: "system", delay: 100 },
+            { text: "[*] Overwriting /system/bin/su permissions...", type: "system", delay: 80 },
+            { text: "[+] Success! Gained root privileges (uid: 0).", type: "success", delay: 70 },
+            { text: "", type: "info", delay: 600 },
+            { text: "data_exfiltration --module all --compress --encrypt", type: "user", delay: 50 },
+            { text: "[*] Starting comprehensive data exfiltration...", type: "system", delay: 40 },
+            { text: "[+] Module: CONTACTS - Extracting 187 contact entries...", type: "success", delay: 30 },
+            { text: "[+] Module: SMS/MMS - Parsing 2,847 messages...", type: "success", delay: 35 },
+            { text: "[+] Module: CALL_LOGS - Capturing 142 call records...", type: "success", delay: 30 },
+            { text: "[+] Module: MEDIA_FILES - Accessing 243 photos/videos (1.8GB)...", type: "success", delay: 40 },
+            { text: "[+] Module: LOCATION - Extracting 30-day GPS history...", type: "success", delay: 35 },
+            { text: "[+] Module: BROWSER_DATA - Cookies, history, autofill...", type: "success", delay: 40 },
+            { text: "[+] Module: SOCIAL_MEDIA - WhatsApp, Messenger, Instagram...", type: "success", delay: 45 },
+            { text: "[+] Module: BANKING_APPS - Credentials from 3 financial apps...", type: "success", delay: 50 },
+            { text: "[+] Module: PASSWORDS - 72 saved credentials extracted...", type: "success", delay: 40 },
+            { text: "[+] Module: WIFI_KEYS - 8 saved network configurations...", type: "success", delay: 35 },
+            { text: "[+] Module: SYSTEM_INFO - Device model, IMEI, serial numbers...", type: "success", delay: 40 },
+            { text: "", type: "info", delay: 800 },
+            { text: "install_persistence --method system_update --backdoor android_backdoor_v3.2", type: "user", delay: 50 },
+            { text: "[*] Creating hidden system service...", type: "system", delay: 80 },
+            { text: "[*] Obfuscating payload as 'SystemWebViewUpdate.apk'...", type: "system", delay: 70 },
+            { text: "[*] Setting up auto-start on boot...", type: "system", delay: 60 },
+            { text: "[+] Backdoor successfully installed and hidden.", type: "success", delay: 50 },
+            { text: "", type: "info", delay: 700 },
+            { text: "setup_c2 --server darkmesh://c2.attacker.net:8443 --protocol websocket", type: "user", delay: 45 },
+            { text: "[*] Establishing Command & Control channel...", type: "system", delay: 90 },
+            { text: "[+] C2 connection established. Latency: 127ms", type: "success", delay: 40 },
+            { text: "[*] Uploading exfiltrated data to C2 server...", type: "system", delay: 100 },
+            { text: "[+] Upload progress: ████████████████████ 100%", type: "success", delay: 60 },
+            { text: "[+] 4.2GB transferred successfully. Checksum verified.", type: "success", delay: 50 },
+            { text: "", type: "info", delay: 800 },
+            { text: "cleanup --logs --tmp --cache --forensics", type: "user", delay: 40 },
+            { text: "[*] Wiping attack traces...", type: "system", delay: 70 },
+            { text: "[+] System logs cleared: /var/log/*", type: "success", delay: 40 },
+            { text: "[+] Temporary files deleted", type: "success", delay: 30 },
+            { text: "[+] Browser cache purged", type: "success", delay: 30 },
+            { text: "[+] Forensic countermeasures deployed", type: "success", delay: 50 },
+            { text: "", type: "info", delay: 600 },
+            { text: "attack_report --generate --format json", type: "user", delay: 45 },
+            { text: "==========================================", type: "info", delay: 10 },
+            { text: "            OPERATION SUCCESSFUL           ", type: "success", delay: 20 },
+            { text: "==========================================", type: "info", delay: 10 },
+            { text: "  Target: Mobile Device (Android 14.0)", type: "info", delay: 30 },
+            { text: "  Access Level: Root (privileged)", type: "info", delay: 30 },
+            { text: "  Data Exfiltrated: 4.2 GB", type: "info", delay: 30 },
+            { text: "  Persistence: Established (hidden)", type: "info", delay: 30 },
+            { text: "  Detection Risk: Low (logs cleaned)", type: "info", delay: 30 },
+            { text: "  Estimated Value: $18,500 USD", type: "info", delay: 30 },
+            { text: "==========================================", type: "info", delay: 10 },
+            { text: "", type: "info", delay: 1500 }
+        ];
+
+        // ========================================
+        // FONCTIONS PRINCIPALES
+        // ========================================
+        
+        // Gestion de la barre de progression
+        function startProgressBar() {
+            let progress = 0;
+            const interval = 100;
+            const increment = (interval / SIMULATION_DURATION) * 100;
+            
+            const timer = setInterval(() => {
+                if (!simulationActive) {
+                    clearInterval(timer);
+                    return;
+                }
+                
+                progress += increment;
+                progressBar.style.width = `${Math.min(progress, 100)}%`;
+                progressText.textContent = `Chargement: ${Math.round(progress)}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(timer);
+                    showTerminal();
+                }
+            }, interval);
+        }
+
+        // Affichage du terminal avec effet de frappe
+        async function showTerminal() {
+            loadingScreen.classList.add('hidden');
+            
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                terminalSection.style.display = 'block';
+                
+                setTimeout(() => {
+                    terminalSection.style.opacity = 1;
+                    startTerminalAnimation();
+                }, 100);
+            }, 800);
+        }
+
+        // Animation du terminal ligne par ligne
+        async function startTerminalAnimation() {
+            for (let i = 0; i < terminalData.length; i++) {
+                const lineData = terminalData[i];
+                await addTerminalLine(lineData.text, lineData.type, lineData.delay);
+            }
+            
+            // Après l'animation du terminal, attendre 3 secondes et montrer la sensibilisation
+            setTimeout(showAwarenessSection, 3000);
+        }
+
+        // Ajout d'une ligne au terminal avec effet de frappe
+        async function addTerminalLine(text, type = "info", speed = 50) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const line = document.createElement('div');
+                    line.className = `terminal-line ${type}`;
+                    
+                    if (type === "user") {
+                        const prompt = document.createElement('span');
+                        prompt.className = 'prompt';
+                        prompt.textContent = '$ ';
+                        line.appendChild(prompt);
+                    }
+                    
+                    line.appendChild(document.createTextNode(text));
+                    
+                    // Ajouter un curseur pour les lignes utilisateur
+                    if (type === "user") {
+                        const cursor = document.createElement('span');
+                        cursor.className = 'cursor';
+                        line.appendChild(cursor);
+                    }
+                    
+                    terminalBody.appendChild(line);
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                    
+                    resolve();
+                }, speed);
+            });
+        }
+
+        // Affichage de la section sensibilisation
+        function showAwarenessSection() {
+            terminalSection.style.opacity = 0;
+            terminalSection.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                terminalSection.style.display = 'none';
+                awarenessSection.classList.add('visible');
+            }, 500);
+        }
+
+        // ========================================
+        // ÉVÉNEMENTS
+        // ========================================
+        
+        // Bouton "Passer l'introduction"
+        skipBtn.addEventListener('click', () => {
+            simulationActive = false;
+            loadingScreen.classList.add('hidden');
+            loadingScreen.style.display = 'none';
+            terminalSection.style.display = 'block';
+            terminalSection.style.opacity = 1;
+            startTerminalAnimation();
+        });
+
+        // Bouton de partage
+        shareBtn.addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Démonstration cybersécurité',
+                    text: 'Découvrez comment les pirates utilisent les liens malveillants',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    const originalText = shareBtn.textContent;
+                    shareBtn.textContent = '✅ Lien copié !';
+                    setTimeout(() => {
+                        shareBtn.textContent = originalText;
+                    }, 2000);
+                });
+            }
+        });
+
+        // ========================================
+        // INITIALISATION
+        // ========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            startProgressBar();
+        });
+    </script>
+</body>
+</html>
